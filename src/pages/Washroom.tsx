@@ -116,10 +116,10 @@ function WashroomPage() {
     <div className="washroom-page">
       <div className="washroom-layout">
       <div className="washroom-left">
-        <div className="pokemon-card">
+        <div>
           <div className="card-header">
             <div className="card-title">
-              <h1>🚽 {activeWashroom.park_name || "Mystery Washroom"}</h1>
+              <h1>{activeWashroom.park_name || "Mystery Washroom"}</h1>
               <div className="card-subtitle">Public Restroom Card</div>
             </div>
             <div className="card-hp">
@@ -135,19 +135,19 @@ function WashroomPage() {
 
           <div className="card-stats">
             <div className="stat-row">
-              <span className="stat-label">📍 Location</span>
+              <span className="stat-label">Location</span>
               <span className="stat-value">{activeWashroom.location || "Unknown"}</span>
             </div>
             <div className="stat-row">
-              <span className="stat-label">♿ Accessibility</span>
+              <span className="stat-label">Accessibility</span>
               <span className="stat-value">{activeWashroom.wheelchair_access || "Unknown"}</span>
             </div>
             <div className="stat-row">
-              <span className="stat-label">🕒 Hours</span>
+              <span className="stat-label">Hours</span>
               <span className="stat-value">{activeWashroom.summer_hours || "Unknown"}</span>
             </div>
             <div className="stat-row">
-              <span className="stat-label">🏘️ Area</span>
+              <span className="stat-label">Area</span>
               <span className="stat-value">{activeWashroom.geo_local_area || "Unknown"}</span>
             </div>
           </div>
@@ -161,10 +161,10 @@ function WashroomPage() {
         </div>
       </div>
         <div className="washroom-right">
-          <div className="pokemon-card">
+          <div>
             <div className="card-header">
               <div className="card-title">
-                <h1>📝 Reviews</h1>
+                <h1>Reviews</h1>
                 <div className="card-subtitle">Share and read experiences</div>
               </div>
             </div>

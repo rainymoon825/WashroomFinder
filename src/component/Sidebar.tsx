@@ -4,7 +4,6 @@ import "./Sidebar.css";
 interface MenuItem {
   label: string;
   path: string;
-  icon: string;
 }
 
 function Sidebar() {
@@ -12,9 +11,9 @@ function Sidebar() {
   const location = useLocation();
 
   const menuItems: MenuItem[] = [
-    { label: "Map", path: "/map", icon: "🗺️" },
-    { label: "Leaderboard", path: "/leaderboard", icon: "🏆" },
-    { label: "Profile", path: "/profile", icon: "👤" },
+    { label: "Map", path: "/map"},
+    { label: "Leaderboard", path: "/leaderboard"},
+    { label: "Profile", path: "/profile"},
   ];
 
   const handleItemClick = (item: MenuItem) => {
@@ -24,7 +23,6 @@ function Sidebar() {
   return (
     <div className="sidebar-container">
       <div className="sidebar-header">
-        <h2>🚽</h2>
         <span className="sidebar-title">Washroom Finder</span>
       </div>
       
@@ -35,7 +33,6 @@ function Sidebar() {
             className={`sidebar-item ${location.pathname === item.path ? 'active' : ''}`}
             onClick={() => handleItemClick(item)}
           >
-            <span className="item-icon">{item.icon}</span>
             <span className="item-label">{item.label}</span>
           </button>
         ))}

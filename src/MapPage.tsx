@@ -2,13 +2,12 @@ import { useEffect, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useNavigate } from 'react-router-dom';
-//import washrooms from './data/public-washrooms.json';
 import './App.css';
 import './MapPage.css';
 
 function MapPage() {
   const washrooms = JSON.parse(localStorage.getItem("washroomlist") || "[]");
-  const [poopPoints, setPoopPoints] = useState<number>(() => {
+  const [submissionPoints, setsubmissionPoints] = useState<number>(() => {
     const usersRaw = JSON.parse(localStorage.getItem('userlist') || '[]');
     const users = Array.isArray(usersRaw) ? usersRaw : [];
     const me = users.find((u: any) => u && Number(u.ID) === 1);
@@ -113,7 +112,7 @@ function MapPage() {
       const users = Array.isArray(usersRaw) ? usersRaw : [];
       const me = users.find((u: any) => u && Number(u.ID) === 1);
       const reviewsGiven = typeof me?.reviewsGiven === 'number' ? me.reviewsGiven : 0;
-      setPoopPoints(reviewsGiven * 10);
+      setsubmissionPoints(reviewsGiven * 10);
     };
     window.addEventListener('data-updated', recompute);
     window.addEventListener('storage', recompute);
@@ -126,12 +125,12 @@ function MapPage() {
   return (
     <div className="map-page">
       <div className="map-header">
-        <h1>🚽 Vancouver Washroom Finder</h1>
-        <p>Find public washrooms near you • Click on any marker to view details</p>
+        <h1> Vancouver Washroom Finder</h1>
+        <p>Find public washrooms near you!</p>
       </div>
       <div className="map-wrapper">
         <div id="map" className="map-container"></div>
-        <div className="points-box">Poop Points: {poopPoints}</div>
+        <div className="points-box">Submission Points: {submissionPoints}</div>
       </div>
     </div>
   );

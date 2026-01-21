@@ -14,7 +14,7 @@
 }
 
 .sidebar-header {
-  padding: 11px;
+  padding: 46px;
   text-align: center;
   border-bottom: 1px solid #dee2e6;
   background: #ffffff;
@@ -72,18 +72,11 @@
   background: #ced4da;
 }
 
-.item-icon {
-  font-size: 20px;
-  width: 25px;
-  text-align: center;
-}
-
 .item-label {
   font-size: 15px;
   font-weight: 600;
 }
 
-/* Responsive design */
 @media (max-width: 768px) {
   .sidebar-container {
     width: 200px;
@@ -141,10 +134,5 @@
   
   .item-label {
     display: none;
-  }
-  
-  .item-icon {
-    font-size: 20px;
-    width: auto;
   }
 }

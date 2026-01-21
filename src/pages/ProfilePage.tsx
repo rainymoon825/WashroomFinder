@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-// import { useNavigate } from 'react-router-dom';
 import './ProfilePage.css';
+import userImg from '../assets/image.png';
 
 function ProfilePage() {
-  // const navigate = useNavigate();
   const [users, setUsers] = useState<any[]>(() => JSON.parse(localStorage.getItem('userlist') || '[]'));
   const me = useMemo(() => users.find((u: any) => Number(u?.ID) === 1) || { Name: 'Benjamin', reviewsGiven: 0, washroomsVisited: 0, favoriteSpots: 0 }, [users]);
 
@@ -25,10 +24,8 @@ function ProfilePage() {
       
       <div className="profile-content">
         <div className="profile-card">
-          <div className="profile-avatar">
-            <div className="avatar-placeholder">🧔‍♂️</div>
-          </div>
-          
+            <img src={userImg} className="profile-image"/>
+            <h6>(Placeholder)</h6>
           <div className="profile-info">
             <h2>{me.Name || 'User'}</h2>
             <div className="poop-status">Rank: Poop</div>

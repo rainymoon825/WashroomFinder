@@ -52,23 +52,15 @@
   text-align: center;
 }
 
-.profile-avatar {
-  margin-bottom: 20px;
+.profile-image{
+    margin-bottom: 0px;
+    border-radius: 20px;
 }
 
-.avatar-placeholder {
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  background: #e9ecef;
-  border: 3px solid #dee2e6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3rem;
-  margin: 0 auto;
-  color: #6c757d;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+.profile-card h6 {
+    margin: 0;
+    padding: 0;
+    line-height: 1;
 }
 
 .profile-info h2 {
@@ -78,7 +70,7 @@
 }
 
 .poop-status {
-  color: #8B4513; /* brown */
+  color: #8B4513;
   font-weight: 700;
   margin-top: -10px;
   margin-bottom: 20px;

@@ -12,7 +12,7 @@ const LeafletMap = () => {
     }).addTo(map);
 
     return () => {
-      map.remove(); // Clean up the map instance on component unmount
+      map.remove();
     };
   }, []);
 

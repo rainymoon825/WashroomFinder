@@ -9,7 +9,7 @@
   font-family: 'Arial', sans-serif;
 }
 
-.pokemon-card {
+.review-card {
   background: linear-gradient(145deg, #ffffff, #f0f0f0);
   border-radius: 20px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
@@ -20,14 +20,13 @@
   position: relative;
 }
 
-.pokemon-card::before {
+.review-card::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
 }
 
 .error-card {
@@ -40,7 +39,6 @@
   margin-bottom: 20px;
 }
 
-/* Card Header */
 .card-header {
   background: linear-gradient(135deg, #4a90e2, #357abd);
   color: white;
@@ -79,18 +77,11 @@
   font-weight: bold;
 }
 
-/* Card Image Area */
 .card-image-area {
   background: #e9ecef;
   padding: 20px;
   text-align: center;
   border-bottom: 2px solid #dee2e6;
-}
-
-.washroom-emoji {
-  font-size: 4rem;
-  margin-bottom: 10px;
-  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1));
 }
 
 .card-type-badge {
@@ -104,7 +95,6 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-/* Card Stats */
 .card-stats {
   padding: 20px;
   background: #f8f9fa;
@@ -136,7 +126,6 @@
   word-wrap: break-word;
 }
 
-/* Card Description */
 .card-description {
   background: #f8f9fa;
   padding: 15px 20px;
@@ -151,7 +140,6 @@
   font-style: italic;
 }
 
-/* Review Section */
 .review-section {
   padding: 30px;
   background: #f8f9fa;
@@ -194,7 +182,6 @@
   box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.1);
 }
 
-/* Card Footer */
 .card-footer {
   background: #f8f9fa;
   padding: 15px 20px;
@@ -221,14 +208,9 @@
   background: #343a40;
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
   .review-page {
     padding: 20px 15px;
-  }
-  
-  .pokemon-card {
-    max-width: 100%;
   }
   
   .card-header {

@@ -19,8 +19,7 @@ function ProfileButton({ onSelect }: Props) {
       className="ProfileButton"
       title="View Profile"
     >
-      <span className="profile-icon">👤</span>
-      <span className="profile-text">Profile</span>
+      <span className="profile-text">User Profile</span>
     </button>
   );
 }

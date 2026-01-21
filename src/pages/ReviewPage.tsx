@@ -92,8 +92,8 @@ function ReviewPage() {
   if (!washroom && !draft) {
     return (
       <div className="review-page">
-        <div className="pokemon-card error-card">
-          <h2>🚽 No Washroom Data Available</h2>
+        <div className="review-card error-card">
+          <h2> No Washroom Data Available</h2>
           <button onClick={handleBackToMap} className="back-button">
             ← Back to Map
           </button>
@@ -103,26 +103,19 @@ function ReviewPage() {
   }
 
   const getWashroomType = (type: string) => {
-    if (type?.includes('Field House')) return '🏠 Field House';
-    if (type?.includes('Public Washroom')) return '🚽 Public Washroom';
-    if (type?.includes('Portland Loo')) return '🚾 Portland Loo';
-    if (type?.includes('Community Center')) return '🏢 Community Center';
-    return '🚽 ' + (type || 'Unknown');
-  };
-
-  const getAccessibilityIcon = (access: string) => {
-    if (access === 'Yes') return '♿';
-    if (access === 'No') return '❌';
-    return '❓';
+    if (type?.includes('Field House')) return 'Field House';
+    if (type?.includes('Public Washroom')) return 'Public Washroom';
+    if (type?.includes('Portland Loo')) return 'Portland Loo';
+    if (type?.includes('Community Center')) return 'Community Center';
+    return (type || 'Unknown');
   };
 
   return (
     <div className="review-page">
-      <div className="pokemon-card">
-        {/* Card Header */}
+      <div className="review-card">
         <div className="card-header">
           <div className="card-title">
-            <h1>🚽 {(activeWashroom?.park_name) || form.park_name || "Mystery Washroom"}</h1>
+            <h1> {(activeWashroom?.park_name) || form.park_name || "Mystery Washroom"}</h1>
             <div className="card-subtitle">Public Restroom Card</div>
           </div>
           <div className="card-hp">
@@ -131,44 +124,40 @@ function ReviewPage() {
           </div>
         </div>
 
-        {/* Card Image Area */}
+
         <div className="card-image-area">
-          <div className="washroom-emoji">🚽</div>
           <div className="card-type-badge">
             {getWashroomType((activeWashroom?.type) || form.type)}
           </div>
         </div>
 
-        {/* Card Stats */}
         <div className="card-stats">
           <div className="stat-row">
-            <span className="stat-label">📍 Location</span>
+            <span className="stat-label"> Location</span>
             <span className="stat-value">{(activeWashroom?.location) || form.location || "Unknown"}</span>
           </div>
           <div className="stat-row">
-            <span className="stat-label">♿ Accessibility</span>
+            <span className="stat-label"> Accessibility</span>
             <span className="stat-value">
-              {getAccessibilityIcon(activeWashroom?.wheelchair_access || (form.wheelchair_access ? 'Yes' : 'No'))} {(activeWashroom?.wheelchair_access) || (form.wheelchair_access ? 'Yes' : 'No')}
+              {(activeWashroom?.wheelchair_access || (form.wheelchair_access ? 'Yes' : 'No'))}
             </span>
           </div>
           <div className="stat-row">
-            <span className="stat-label">🕒 Hours</span>
+            <span className="stat-label"> Hours</span>
             <span className="stat-value">{(activeWashroom?.summer_hours) || form.summer_hours || "Unknown"}</span>
           </div>
           <div className="stat-row">
-            <span className="stat-label">🏘️ Area</span>
+            <span className="stat-label"> Area</span>
             <span className="stat-value">{(activeWashroom?.geo_local_area) || form.geo_local_area || "Unknown"}</span>
           </div>
         </div>
 
-        {/* Card Description */}
         <div className="card-description">
           <p>A reliable public restroom facility located in Vancouver. 
             {(activeWashroom?.note || form.note) && ` ${(activeWashroom?.note || form.note)}`}
           </p>
         </div>
 
-        {/* If we arrived with a draft (from right-click), show creation form */}
         {draft && !activeWashroom && (
           <div className="review-section" style={{ textAlign: 'left' }}>
             <h3>Create New Bathroom</h3>
@@ -206,9 +195,8 @@ function ReviewPage() {
           </div>
         )}
 
-        {/* Review Section */}
         <div className="review-section">
-          <h3>📝 Leave a Review</h3>
+          <h3>Leave a Review!</h3>
           <div className="rating-display" style={{ marginBottom: 8 }}>
             <label style={{ marginRight: 8 }}>Rating:</label>
             <select value={rating} onChange={(e) => setRating(Number(e.target.value))}>
@@ -229,7 +217,6 @@ function ReviewPage() {
           <SubmitButton onSelect={handleSelect} />
         </div>
 
-        {/* Card Footer */}
         <div className="card-footer">
           <button onClick={handleBackToMap} className="back-button">
             ← Back to Map

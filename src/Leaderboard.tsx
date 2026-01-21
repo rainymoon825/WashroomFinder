@@ -56,7 +56,7 @@ interface User {
       <div className="leaderboard-page">
         <div className="leaderboard-card">
           <div className="leaderboard-header">
-            <h1>🏆 Leaderboard</h1>
+            <h1>Leaderboard</h1>
             <p>Top contributors by submissions</p>
           </div>
           <div className="leaderboard-list">
